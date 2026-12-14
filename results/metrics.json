@@ -1,0 +1,303 @@
+{
+  "dataset": "Microsoft GUIDE (Defender XDR security incidents)",
+  "split": "official GUIDE train/test files",
+  "fraction_of_incidents": 0.4,
+  "features": 85,
+  "load_and_features_seconds": 79.3,
+  "models": [
+    {
+      "model": "majority_baseline",
+      "macro_f1": 0.219,
+      "accuracy": 0.4892,
+      "per_class": {
+        "TruePositive": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 25059.0
+        },
+        "BenignPositive": {
+          "precision": 0.4892,
+          "recall": 1.0,
+          "f1-score": 0.657,
+          "support": 59349.0
+        },
+        "FalsePositive": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 36902.0
+        }
+      },
+      "confusion": [
+        [
+          0,
+          25059,
+          0
+        ],
+        [
+          0,
+          59349,
+          0
+        ],
+        [
+          0,
+          36902,
+          0
+        ]
+      ],
+      "fit_seconds": 0.07,
+      "predict_ms_per_1k": 6.789
+    },
+    {
+      "model": "logistic_regression",
+      "macro_f1": 0.6049,
+      "accuracy": 0.6247,
+      "per_class": {
+        "TruePositive": {
+          "precision": 0.3989,
+          "recall": 0.5581,
+          "f1-score": 0.4653,
+          "support": 25059.0
+        },
+        "BenignPositive": {
+          "precision": 0.6966,
+          "recall": 0.6713,
+          "f1-score": 0.6837,
+          "support": 59349.0
+        },
+        "FalsePositive": {
+          "precision": 0.7555,
+          "recall": 0.595,
+          "f1-score": 0.6657,
+          "support": 36902.0
+        }
+      },
+      "confusion": [
+        [
+          13986,
+          7985,
+          3088
+        ],
+        [
+          15491,
+          39842,
+          4016
+        ],
+        [
+          5582,
+          9365,
+          21955
+        ]
+      ],
+      "fit_seconds": 4.82,
+      "predict_ms_per_1k": 8.541
+    },
+    {
+      "model": "decision_tree_d6",
+      "macro_f1": 0.5874,
+      "accuracy": 0.5992,
+      "per_class": {
+        "TruePositive": {
+          "precision": 0.3709,
+          "recall": 0.6365,
+          "f1-score": 0.4687,
+          "support": 25059.0
+        },
+        "BenignPositive": {
+          "precision": 0.6787,
+          "recall": 0.6373,
+          "f1-score": 0.6573,
+          "support": 59349.0
+        },
+        "FalsePositive": {
+          "precision": 0.8381,
+          "recall": 0.5127,
+          "f1-score": 0.6362,
+          "support": 36902.0
+        }
+      },
+      "confusion": [
+        [
+          15949,
+          7553,
+          1557
+        ],
+        [
+          19428,
+          37822,
+          2099
+        ],
+        [
+          7627,
+          10354,
+          18921
+        ]
+      ],
+      "fit_seconds": 1.21,
+      "predict_ms_per_1k": 8.157
+    },
+    {
+      "model": "gradient_boosting",
+      "macro_f1": 0.6709,
+      "accuracy": 0.6855,
+      "per_class": {
+        "TruePositive": {
+          "precision": 0.4756,
+          "recall": 0.6817,
+          "f1-score": 0.5603,
+          "support": 25059.0
+        },
+        "BenignPositive": {
+          "precision": 0.7627,
+          "recall": 0.7028,
+          "f1-score": 0.7315,
+          "support": 59349.0
+        },
+        "FalsePositive": {
+          "precision": 0.7936,
+          "recall": 0.6603,
+          "f1-score": 0.7209,
+          "support": 36902.0
+        }
+      },
+      "confusion": [
+        [
+          17083,
+          5905,
+          2071
+        ],
+        [
+          13375,
+          41708,
+          4266
+        ],
+        [
+          5463,
+          7071,
+          24368
+        ]
+      ],
+      "fit_seconds": 24.44,
+      "predict_ms_per_1k": 27.721
+    }
+  ],
+  "feature_importance": [
+    {
+      "feature": "ent_CloudLogonSession",
+      "importance": 0.12745
+    },
+    {
+      "feature": "cat_InitialAccess",
+      "importance": 0.03495
+    },
+    {
+      "feature": "ent_CloudLogonRequest",
+      "importance": 0.03176
+    },
+    {
+      "feature": "det_5",
+      "importance": 0.02678
+    },
+    {
+      "feature": "ent_Mailbox",
+      "importance": 0.01716
+    },
+    {
+      "feature": "n_mitre",
+      "importance": 0.01534
+    },
+    {
+      "feature": "first_weekday",
+      "importance": 0.01523
+    },
+    {
+      "feature": "cat_SuspiciousActivity",
+      "importance": 0.01331
+    },
+    {
+      "feature": "n_evidence",
+      "importance": 0.01269
+    },
+    {
+      "feature": "n_accounts",
+      "importance": 0.01205
+    },
+    {
+      "feature": "cat_Exfiltration",
+      "importance": 0.01186
+    },
+    {
+      "feature": "first_hour",
+      "importance": 0.01174
+    },
+    {
+      "feature": "ent_CloudApplication",
+      "importance": 0.01129
+    },
+    {
+      "feature": "det_0",
+      "importance": 0.00995
+    },
+    {
+      "feature": "ent_MailMessage",
+      "importance": 0.00858
+    },
+    {
+      "feature": "ent_Url",
+      "importance": 0.00817
+    },
+    {
+      "feature": "n_ips",
+      "importance": 0.00809
+    },
+    {
+      "feature": "verdict_Malicious",
+      "importance": 0.00793
+    },
+    {
+      "feature": "ent_User",
+      "importance": 0.00753
+    },
+    {
+      "feature": "det_7",
+      "importance": 0.00751
+    }
+  ],
+  "tree_browser_agreement": 1.0,
+  "eda": {
+    "incidents_train": 283548,
+    "incidents_test": 121310,
+    "evidence_rows_train": 3751068,
+    "grade_share_train": {
+      "TruePositive": 0.2057,
+      "BenignPositive": 0.4904,
+      "FalsePositive": 0.3039
+    },
+    "median_alerts_per_incident": 1.0,
+    "p95_alerts_per_incident": 3.0,
+    "top_categories_by_grade": {
+      "TruePositive": {
+        "cat_InitialAccess": 932225.0,
+        "cat_SuspiciousActivity": 144061.0,
+        "cat_Impact": 87953.0,
+        "cat_CommandAndControl": 51311.0,
+        "cat_CredentialAccess": 41399.0
+      },
+      "BenignPositive": {
+        "cat_InitialAccess": 426283.0,
+        "cat_Exfiltration": 394369.0,
+        "cat_CommandAndControl": 216573.0,
+        "cat_SuspiciousActivity": 210392.0,
+        "cat_Impact": 140391.0
+      },
+      "FalsePositive": {
+        "cat_InitialAccess": 384758.0,
+        "cat_Exfiltration": 142186.0,
+        "cat_Impact": 57012.0,
+        "cat_CommandAndControl": 54864.0,
+        "cat_SuspiciousActivity": 50665.0
+      }
+    }
+  }
+}
