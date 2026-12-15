@@ -48,7 +48,29 @@ No data download? `python -m triage sample data/sample.csv` writes a small **syn
 
 ## Results
 
-Run the training command above to produce them. They will be filled in here from `results/metrics.json`.
+Official GUIDE train and test files. 40% of incidents were used (sampled by whole incident, so no incident is ever split) to fit in a laptop with 15 GB of RAM: **283,548 training incidents** built from 3.75 million evidence rows, and **121,310 test incidents** the models never saw.
+
+| Model | Macro-F1 | Accuracy | True-positive recall | True-positive precision |
+|---|---|---|---|---|
+| Always "BenignPositive" (baseline) | 0.219 | 48.9% | 0% | 0% |
+| Logistic regression | 0.605 | 62.5% | 55.8% | 39.9% |
+| Decision tree, depth 6 (runs in the browser) | 0.587 | 59.9% | 63.7% | 37.1% |
+| **Gradient boosting** | **0.671** | **68.6%** | **68.2%** | **47.6%** |
+
+- The best model catches **68% of real attacks** (17,083 of 25,059 true-positive incidents) and only 8% of real attacks are mistaken for false positives, the costly mistake for a SOC.
+- When it says **FalsePositive it is right 79% of the time**, which is what makes "close the obvious noise faster" safe to try with a human checking.
+- The decision tree is exported to JSON and gives **exactly the same answers in the browser as scikit-learn** (agreement 1.00 on the test set).
+- Training the gradient-boosting model takes about 24 seconds; scoring takes about 28 ms per 1,000 incidents.
+
+![Model comparison](results/model_comparison.png) ![Confusion matrix](results/confusion_matrix.png)
+
+**What the model relies on** (permutation importance, top 5): cloud sign-in session evidence, the InitialAccess alert category, cloud sign-in request evidence, detector 5, and mailbox evidence.
+
+**Limits, written down**
+- 40% of the data, chosen for memory, not for score. A full run on a bigger machine may score a little higher.
+- The start hour and weekday of an incident are used heavily by the decision tree. They may reflect how particular organisations work rather than how attacks behave, so they are a known risk for other environments.
+- Detector IDs and many values are anonymised in GUIDE, so "detector 5" cannot be named.
+- This ranks a queue for analysts. It should never close an incident on its own.
 
 ## Tests
 
