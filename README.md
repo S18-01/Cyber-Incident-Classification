@@ -2,6 +2,10 @@
 
 **Machine learning triage for security incidents.** Given everything a SOC sees about an incident (its alerts, detectors, MITRE techniques, entities and verdicts), predict how an analyst would grade it: **TruePositive**, **BenignPositive** or **FalsePositive**.
 
+### ▶ [Live interactive demo](https://cyber-incident-classification.vercel.app)
+
+Runs in your browser, no install needed.
+
 Trained and evaluated on Microsoft's **GUIDE** dataset: real Microsoft Defender XDR telemetry with over 13 million pieces of evidence, 1.6 million alerts and about 1 million incidents from 6,100+ organizations, each graded by the customer's own analysts.
 
 ## Why it matters
